@@ -1,0 +1,186 @@
+{
+  "name": "seamless-dbt",
+  "displayName": "Seamless dbt",
+  "description": "Smart dbt authoring, previews, docs editing, lineage, health checks, and run actions for VS Code.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "vscode": "^1.92.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages",
+    "Data Science"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/dbt_project.yml",
+    "onLanguage:sql",
+    "onLanguage:yaml",
+    "onCommand:seamlessDbt.previewResults",
+    "onCommand:seamlessDbt.showLineage"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --no-dependencies"
+  },
+  "contributes": {
+    "configuration": {
+      "title": "Seamless dbt",
+      "properties": {
+        "seamlessDbt.dbtCommand": {
+          "type": "string",
+          "default": "dbt",
+          "description": "Command used to invoke dbt inside the active VS Code environment."
+        },
+        "seamlessDbt.projectDir": {
+          "type": "string",
+          "default": "",
+          "description": "Optional dbt project directory, relative to the workspace root."
+        },
+        "seamlessDbt.profilesDir": {
+          "type": "string",
+          "default": "",
+          "description": "Optional profiles directory passed to dbt."
+        },
+        "seamlessDbt.enableDeferToProd": {
+          "type": "boolean",
+          "default": false,
+          "description": "When enabled, run/preview/test commands add dbt defer flags."
+        },
+        "seamlessDbt.prodStatePath": {
+          "type": "string",
+          "default": "target/prod",
+          "description": "State path used for --defer --state."
+        },
+        "seamlessDbt.previewLimit": {
+          "type": "number",
+          "default": 500,
+          "minimum": 1,
+          "maximum": 10000,
+          "description": "Maximum rows requested by preview commands."
+        },
+        "seamlessDbt.autoCompilePreview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Refresh the compiled query preview when dbt SQL files are saved."
+        },
+        "seamlessDbt.lineageDepth": {
+          "type": "number",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 8,
+          "description": "Default upstream/downstream depth for lineage visualization."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "seamlessDbt.refreshIndex",
+        "title": "dbt: Refresh Project Index"
+      },
+      {
+        "command": "seamlessDbt.previewResults",
+        "title": "dbt: Preview Results"
+      },
+      {
+        "command": "seamlessDbt.exportPreviewCsv",
+        "title": "dbt: Export Last Preview to CSV"
+      },
+      {
+        "command": "seamlessDbt.showLineage",
+        "title": "dbt: Show Model Lineage"
+      },
+      {
+        "command": "seamlessDbt.generateModel",
+        "title": "dbt: Generate Model from SQL or Source"
+      },
+      {
+        "command": "seamlessDbt.editDocumentation",
+        "title": "dbt: Create/Edit Model Documentation"
+      },
+      {
+        "command": "seamlessDbt.runParents",
+        "title": "dbt: Run Parent Models"
+      },
+      {
+        "command": "seamlessDbt.runChildren",
+        "title": "dbt: Run Child Models"
+      },
+      {
+        "command": "seamlessDbt.runTests",
+        "title": "dbt: Run Tests"
+      },
+      {
+        "command": "seamlessDbt.showCompiledPreview",
+        "title": "dbt: Show Live Compiled Query Preview"
+      },
+      {
+        "command": "seamlessDbt.explainCode",
+        "title": "dbt: Explain Current dbt Code"
+      },
+      {
+        "command": "seamlessDbt.runHealthCheck",
+        "title": "dbt: Run Project Health Check"
+      },
+      {
+        "command": "seamlessDbt.validateSql",
+        "title": "dbt: Validate SQL for Common Mistakes"
+      },
+      {
+        "command": "seamlessDbt.viewLogs",
+        "title": "dbt: View dbt Logs"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "seamlessDbt.previewResults",
+          "when": "resourceExtname == .sql",
+          "group": "navigation@20"
+        },
+        {
+          "command": "seamlessDbt.showCompiledPreview",
+          "when": "resourceExtname == .sql",
+          "group": "navigation@21"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "seamlessDbt.showLineage",
+          "when": "resourceExtname == .sql",
+          "group": "dbt@1"
+        },
+        {
+          "command": "seamlessDbt.runTests",
+          "when": "resourceExtname == .sql",
+          "group": "dbt@2"
+        },
+        {
+          "command": "seamlessDbt.editDocumentation",
+          "when": "resourceExtname == .sql || resourceExtname == .yml || resourceExtname == .yaml",
+          "group": "dbt@3"
+        }
+      ]
+    },
+    "languages": [
+      {
+        "id": "sql",
+        "extensions": [
+          ".sql"
+        ],
+        "aliases": [
+          "SQL"
+        ]
+      }
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "22.5.0",
+    "@types/vscode": "1.92.0",
+    "@vscode/vsce": "3.2.1",
+    "typescript": "5.5.4"
+  }
+}
