@@ -22,6 +22,20 @@ Seamless dbt is a VS Code extension scaffold for making dbt projects feel native
 3. Press `F5` in VS Code to launch an extension development host.
 4. Open a dbt project containing `dbt_project.yml`.
 
+## GitHub release builds
+
+This repository includes a GitHub Actions workflow that builds a `.vsix` package.
+
+- Push to `main` to produce a downloadable workflow artifact.
+- Push a version tag such as `v0.1.0` to create a GitHub Release with the `.vsix` attached.
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+On another machine, download the VSIX from the GitHub Release and install it in VS Code with `Extensions: Install from VSIX`.
+
 ## Recommended settings
 
 ```json
