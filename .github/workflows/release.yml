@@ -22,19 +22,22 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 11.9.0
+          version: 11.19.0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Install extension dependencies
+        run: pnpm install --frozen-lockfile
 
-      - name: Compile
-        run: pnpm run compile
+      - name: Install webview dependencies
+        run: pnpm --dir webview_panels install --frozen-lockfile
+
+      - name: Build extension
+        run: pnpm run build
 
       - name: Package extension
         run: pnpm exec vsce package --no-dependencies --allow-missing-repository --skip-license
@@ -42,7 +45,7 @@ jobs:
       - name: Upload VSIX artifact
         uses: actions/upload-artifact@v4
         with:
-          name: seamless-dbt-vsix
+          name: dbt-power-user-local-vsix
           path: "*.vsix"
           if-no-files-found: error
 
@@ -52,5 +55,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "${GITHUB_REF_NAME}" *.vsix \
-            --title "Seamless dbt ${GITHUB_REF_NAME}" \
-            --notes "Install the attached VSIX in VS Code with Extensions: Install from VSIX."
+            --title "dbt Power User Local ${GITHUB_REF_NAME}" \
+            --notes "Local-only fork build. Install the attached VSIX in VS Code with Extensions: Install from VSIX."

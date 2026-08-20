@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "skipLibCheck": true,
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "allowSyntheticDefaultImports": true,
+    "strictNullChecks": true
+  },
+  "include": [
+    "vite.config.ts",
+    "vite.config.renderer.ts",
+    "tailwind.config.ts",
+    "postcss.config.mjs"
+  ]
+}

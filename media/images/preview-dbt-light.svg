@@ -1,0 +1,10 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="3.5" y="4.5" width="16" height="16" rx="1.5" stroke="black" />
+    <circle cx="7.53229" cy="9.6651" r="1.76667" stroke="black" />
+    <circle cx="15.4659" cy="9.6651" r="1.76667" stroke="black" />
+    <circle cx="13.2003" cy="15.3331" r="1.76667" stroke="black" />
+    <path d="M7.5332 5V8.4" stroke="black" />
+    <path d="M7.5332 20.9974V17.3307C7.5332 16.2262 8.42863 15.3307 9.5332 15.3307H11.4999M9.2332 9.66406H13.7665"
+        stroke="black" />
+    
+</svg>

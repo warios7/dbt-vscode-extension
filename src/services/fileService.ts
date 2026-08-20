@@ -1,0 +1,30 @@
+import { TextDocument, TextEditor, Uri, window, workspace } from "vscode";
+
+/**
+ * service to promisify file related actions
+ */
+export class FileService {
+  public async openFileByPath(path?: string): Promise<TextEditor> {
+    return new Promise((resolve, reject) => {
+      if (!path) {
+        reject(new Error("Invalid file path"));
+        return;
+      }
+      workspace.openTextDocument(Uri.file(path)).then(
+        (file: TextDocument) => {
+          window.showTextDocument(file, 1, false).then(
+            (e) => {
+              resolve(e);
+            },
+            (error) => {
+              reject(error);
+            },
+          );
+        },
+        (error) => {
+          reject(error);
+        },
+      );
+    });
+  }
+}
