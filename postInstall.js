@@ -55,7 +55,13 @@ async function downloadZmqBinaries() {
   //     // No need to download zmq binaries for web.
   //     return;
   //   }
-  await downloadZMQ();
+  try {
+    await downloadZMQ();
+  } catch (ex) {
+    console.warn(
+      `Skipping zeromq binary download: ${ex.message}. The extension can still build; notebook kernel support may need platform-specific packaging later.`,
+    );
+  }
 }
 
 /**

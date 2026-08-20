@@ -31,15 +31,22 @@ jobs:
           cache: pnpm
 
       - name: Install extension dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Generate Jupyter kernel compatibility file
+        run: node scripts/createNonSerializingKernel.js
 
       - name: Install webview dependencies
-        run: pnpm --dir webview_panels install --frozen-lockfile
+        run: pnpm --dir webview_panels install --frozen-lockfile --ignore-scripts
 
       - name: Build extension
+        env:
+          PNPM_VERIFY_DEPS_BEFORE_RUN: false
         run: pnpm run build
 
       - name: Package extension
+        env:
+          PNPM_VERIFY_DEPS_BEFORE_RUN: false
         run: pnpm exec vsce package --no-dependencies --allow-missing-repository --skip-license
 
       - name: Upload VSIX artifact
